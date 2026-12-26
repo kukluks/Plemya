@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://models/campfire.glb" id="1"]
+[ext_resource type="Shader" path="res://presentation/shaders/flame.gdshader" id="2"]
+[ext_resource type="Script" path="res://presentation/world/fire_light.gd" id="3"]
+
+[sub_resource type="ShaderMaterial" id="flame_paint"]
+shader = ExtResource("2")
+
+[sub_resource type="QuadMesh" id="flame_card"]
+material = SubResource("flame_paint")
+size = Vector2(1.3, 1.9)
+center_offset = Vector3(0, 0.95, 0)
+
+[sub_resource type="StandardMaterial3D" id="spark_paint"]
+shading_mode = 0
+albedo_color = Color(1, 0.62, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="spark"]
+material = SubResource("spark_paint")
+size = Vector3(0.05, 0.05, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="smoke_paint"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.62, 0.62, 0.64, 0.35)
+
+[sub_resource type="BoxMesh" id="smoke_puff"]
+material = SubResource("smoke_paint")
+size = Vector3(0.34, 0.34, 0.34)
+
+[sub_resource type="Curve" id="shrink"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Campfire" instance=ExtResource("1")]
+radius = 1.3
+gets_snow = false
+
+[node name="Flame" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+cast_shadow = 0
+mesh = SubResource("flame_card")
+
+[node name="Sparks" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+cast_shadow = 0
+amount = 14
+lifetime = 1.4
+mesh = SubResource("spark")
+emission_shape = 1
+emission_sphere_radius = 0.35
+direction = Vector3(0.15, 1, 0)
+spread = 14.0
+gravity = Vector3(0.25, 0.3, 0)
+initial_velocity_min = 0.96
+initial_velocity_max = 1.6
+scale_amount_curve = SubResource("shrink")
+
+[node name="Smoke" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+cast_shadow = 0
+amount = 16
+lifetime = 4.0
+mesh = SubResource("smoke_puff")
+emission_shape = 1
+emission_sphere_radius = 0.25
+direction = Vector3(0.15, 1, 0)
+spread = 14.0
+gravity = Vector3(0.25, 0.3, 0)
+initial_velocity_min = 0.66
+initial_velocity_max = 1.1
+scale_amount_curve = SubResource("shrink")
+
+[node name="FireLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+light_color = Color(1, 0.58, 0.25, 1)
+light_energy = 0.6
+shadow_enabled = true
+shadow_bias = 0.06
+omni_range = 9.0
+omni_attenuation = 0.9
+script = ExtResource("3")

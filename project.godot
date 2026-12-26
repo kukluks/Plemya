@@ -1,0 +1,82 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="ASTRASIM"
+config/version="0.6.1"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.8")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[dotnet]
+
+project/assembly_name="ASTRASIM"
+
+[importer_defaults]
+
+scene={
+"gltf/embedded_image_handling": 3,
+"import_script/path": "res://presentation/import_model.gd",
+"meshes/ensure_tangents": false,
+"meshes/generate_lods": false
+}
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=0
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=0
+
+[shader_globals]
+
+autumn={
+"type": "float",
+"value": 0.0
+}
+leaves={
+"type": "float",
+"value": 1.0
+}
+snow={
+"type": "float",
+"value": 0.0
+}
+spring={
+"type": "float",
+"value": 1.0
+}
+sky_color={
+"type": "vec3",
+"value": Vector3(0.6, 0.7, 0.8)
+}
+dot_shift={
+"type": "vec2",
+"value": Vector2(0, 0)
+}
+gaze={
+"type": "vec2",
+"value": Vector2(0, 0)
+}
+peek={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+cloud_shift={
+"type": "vec2",
+"value": Vector2(0, 0)
+}

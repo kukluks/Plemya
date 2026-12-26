@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://presentation/human_view.gd" id="1"]
+[ext_resource type="Script" path="res://presentation/people/human_body.gd" id="2"]
+[ext_resource type="PackedScene" path="res://models/human.glb" id="3"]
+
+[node name="HumanView" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Body" type="Node3D" parent="."]
+script = ExtResource("2")
+
+[node name="Model" parent="Body" instance=ExtResource("3")]
+animation = "none"

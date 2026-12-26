@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://presentation/world/world_view.gd" id="s0"]
+[ext_resource type="Script" path="res://presentation/world/ground_view.gd" id="s1"]
+[ext_resource type="Script" path="res://presentation/world/plants_view.gd" id="s2"]
+[ext_resource type="Script" path="res://presentation/world/day_light.gd" id="s3"]
+[ext_resource type="PackedScene" path="res://models/oak_1.glb" id="oak_1"]
+[ext_resource type="PackedScene" path="res://models/oak_2.glb" id="oak_2"]
+[ext_resource type="PackedScene" path="res://models/birch.glb" id="birch"]
+[ext_resource type="PackedScene" path="res://models/pine_1.glb" id="pine_1"]
+[ext_resource type="PackedScene" path="res://models/pine_2.glb" id="pine_2"]
+[ext_resource type="PackedScene" path="res://models/bush.glb" id="bush"]
+[ext_resource type="PackedScene" path="res://models/rock_1.glb" id="rock_1"]
+[ext_resource type="PackedScene" path="res://models/rock_2.glb" id="rock_2"]
+[ext_resource type="PackedScene" path="res://models/rock_3.glb" id="rock_3"]
+[ext_resource type="PackedScene" path="res://models/reed.glb" id="reed"]
+[ext_resource type="PackedScene" path="res://models/grass.glb" id="grass"]
+[ext_resource type="PackedScene" path="res://campfire.tscn" id="campfire"]
+[ext_resource type="PackedScene" path="res://models/hut.glb" id="hut"]
+
+[node name="World" type="Node3D"]
+script = ExtResource("s0")
+
+[node name="Ground" type="Node3D" parent="."]
+script = ExtResource("s1")
+metadata/_edit_lock_ = true
+
+[node name="Plants" type="Node3D" parent="."]
+script = ExtResource("s2")
+oaks = Array[PackedScene]([ExtResource("oak_1"), ExtResource("oak_2")])
+birches = Array[PackedScene]([ExtResource("birch")])
+pines = Array[PackedScene]([ExtResource("pine_1"), ExtResource("pine_2")])
+bushes = Array[PackedScene]([ExtResource("bush")])
+rocks = Array[PackedScene]([ExtResource("rock_1"), ExtResource("rock_2"), ExtResource("rock_3")])
+reeds = Array[PackedScene]([ExtResource("reed")])
+grass = Array[PackedScene]([ExtResource("grass")])
+metadata/_edit_lock_ = true
+
+[node name="DayLight" type="Node3D" parent="."]
+script = ExtResource("s3")
+metadata/_edit_lock_ = true
+
+[node name="Things" type="Node3D" parent="."]
+metadata/_edit_lock_ = true
+
+[node name="Campfire" parent="Things" instance=ExtResource("campfire")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.3, -3)
+
+[node name="Hut" parent="Things" instance=ExtResource("hut")]
+transform = Transform3D(0.362, 0, 0.932, 0, 1, 0, -0.932, 0, 0.362, -6, 0.3, -7)
+radius = 3.0
+
+[node name="Oak1" parent="Things" instance=ExtResource("oak_2")]
+transform = Transform3D(-0.61749, 0, 1.31195, 0, 1.45, 0, -1.31195, 0, -0.61749, -15, 0.3, -14)
+
+[node name="Birch1" parent="Things" instance=ExtResource("birch")]
+transform = Transform3D(-0.58818, 0, -0.98820, 0, 1.15, 0, 0.98820, 0, -0.58818, -20, 0.3, 5)
+
+[node name="Birch2" parent="Things" instance=ExtResource("birch")]
+transform = Transform3D(0.70907, 0, -0.55428, 0, 0.9, 0, 0.55428, 0, 0.70907, -22, 0.3, 8)
+
+[node name="Pine1" parent="Things" instance=ExtResource("pine_2")]
+transform = Transform3D(-1.13678, 0, -0.51985, 0, 1.25, 0, 0.51985, 0, -1.13678, 2, 0.3, -23)
+
+[node name="Pine2" parent="Things" instance=ExtResource("pine_1")]
+transform = Transform3D(-0.60415, 0, 0.79687, 0, 1, 0, -0.79687, 0, -0.60415, 6, 0.3, -25)
+
+[node name="Rock1" parent="Things" instance=ExtResource("rock_2")]
+transform = Transform3D(-0.40979, 0, 1.54663, 0, 1.6, 0, -1.54663, 0, -0.40979, -9, 0.3, 13)
+
+[node name="Rock2" parent="Things" instance=ExtResource("rock_1")]
+transform = Transform3D(-0.51714, 0, -0.61038, 0, 0.8, 0, 0.61038, 0, -0.51714, -7, 0.3, 14)
+
+[node name="Bush1" parent="Things" instance=ExtResource("bush")]
+transform = Transform3D(-0.59054, 0, 0.92804, 0, 1.1, 0, -0.92804, 0, -0.59054, -13, 0.3, -10)
+
+[node name="Bush2" parent="Things" instance=ExtResource("bush")]
+transform = Transform3D(-0.38443, 0, -0.92315, 0, 1, 0, 0.92315, 0, -0.38443, 9, 0.3, 15)
+
+[node name="Oak2" parent="Things" instance=ExtResource("oak_1")]
+transform = Transform3D(0.40374, 0, -1.28821, 0, 1.35, 0, 1.28821, 0, 0.40374, 11.5, 0.3, -15)
+
+[node name="Bush3" parent="Things" instance=ExtResource("bush")]
+transform = Transform3D(0.39721, 0, 0.80760, 0, 0.9, 0, -0.80760, 0, 0.39721, -4, 0.3, -15)
+
+[node name="Rock3" parent="Things" instance=ExtResource("rock_1")]
+transform = Transform3D(-0.14425, 0, 1.19130, 0, 1.2, 0, -1.19130, 0, -0.14425, 13, 0.3, 1.5)
